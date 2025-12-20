@@ -1,0 +1,664 @@
+/* =========================================
+   Design System & Variables (Vedic Theme)
+   ========================================= */
+:root {
+    /* Vedic Palette */
+    --primary-color: #FF9933;
+    /* Saffron/Orange */
+    --secondary-color: #FFD700;
+    /* Gold */
+    --accent-color: #E0AA3E;
+    /* Muted Gold */
+    --deep-blue: #0F172A;
+    /* Starry Night / Cosmic Blue */
+    --bg-overlay: rgba(15, 23, 42, 0.85);
+
+    --text-light: #F8F9FA;
+    --text-golden: #FFD700;
+
+    --glass-bg: rgba(20, 20, 40, 0.6);
+    --glass-border: rgba(255, 215, 0, 0.2);
+    /* Gold border */
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-dark: rgba(15, 23, 42, 0.9);
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --transition-speed: 0.4s;
+}
+
+/* =========================================
+   Reset & Base Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    background: var(--deep-blue);
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+/* =========================================
+   Video Background & Overlay
+   ========================================= */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(0, 0, 0, 0.8) 100%);
+    z-index: -1;
+}
+
+/* =========================================
+   Inputs & Buttons (Vedic Gold)
+   ========================================= */
+.cta-button,
+.submit-btn,
+.export-btn,
+.back-btn {
+    background: linear-gradient(45deg, #FF9933, #FF512F);
+    color: white;
+    padding: 12px 35px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+
+.cta-button:hover,
+.submit-btn:hover,
+.export-btn:hover,
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 153, 51, 0.5);
+    background: linear-gradient(45deg, #FF512F, #FF9933);
+}
+
+/* =========================================
+   Layout & Containers
+   ========================================= */
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================================
+   Navigation
+   ========================================= */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+nav.scrolled {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 15px 50px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.logo {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* =========================================
+   Hero Section
+   ========================================= */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    padding: 0 20px;
+    position: relative;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* =========================================
+   Features Section
+   ========================================= */
+.features {
+    padding: 100px 50px;
+    background: rgba(255, 255, 255, 0.05);
+    /* Dark Glass */
+    position: relative;
+    z-index: 2;
+    backdrop-filter: blur(5px);
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 60px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: rgba(20, 20, 40, 0.6);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary-color);
+    background: rgba(20, 20, 40, 0.8);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    color: var(--primary-color);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+}
+
+/* =========================================
+   About Section
+   ========================================= */
+.about {
+    padding: 100px 50px;
+    background: linear-gradient(180deg, var(--deep-blue) 0%, #000 100%);
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.about-text h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* =========================================
+   Report Layout (New)
+   ========================================= */
+.report-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    /* Fixed Sidebar + Fluid Content */
+    min-height: 100vh;
+}
+
+/* =========================================
+   Contact Form Section
+   ========================================= */
+.contact {
+    padding: 100px 50px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(15, 23, 42, 0.85);
+    padding: 50px;
+    border-radius: 25px;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.contact h2 {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.contact p {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.submit-btn {
+    width: 100%;
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: black;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+}
+
+/* Sidebar Navigation */
+.report-sidebar {
+    width: 250px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid var(--glass-border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    color: var(--secondary-color);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    padding-bottom: 20px;
+}
+
+/* Sidebar Navigation Overrides */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Reset global nav styles */
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+}
+
+.sidebar-nav a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: rgba(255, 215, 0, 0.15);
+    color: var(--secondary-color);
+    border-left: 3px solid var(--secondary-color);
+}
+
+.report-content-wrapper {
+    flex: 1;
+    padding: 40px 60px;
+    overflow-x: hidden;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.1), rgba(0, 0, 0, 0.4));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.header-title h1 {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+}
+
+.header-title p {
+    opacity: 0.8;
+}
+
+.header-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-box {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.stat-box .num {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.stat-box .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.95);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* Content Sections */
+.report-section {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s;
+}
+
+.report-section.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.report-section.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    padding-bottom: 15px;
+}
+
+.section-head h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+/* Card Grids for Numerology */
+.numerology-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.numerology-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.numerology-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+    background: rgba(255, 153, 51, 0.1);
+}
+
+.numerology-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+}
+
+/* Typography Overrides */
+p {
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+strong {
+    color: var(--secondary-color);
+}
+
+ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .report-layout {
+        flex-direction: column;
+    }
+
+    .report-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 15px;
+        align-items: center;
+    }
+
+    .sidebar-logo {
+        margin-bottom: 0;
+        margin-right: 20px;
+        border: none;
+        padding: 0;
+        white-space: nowrap;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+    }
+
+    .report-content-wrapper {
+        padding: 20px;
+    }
+
+    .header-stats {
+        display: none;
+        /* Hide on small screens or simplify */
+    }
+}
