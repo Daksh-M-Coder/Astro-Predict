@@ -1,8 +1,27 @@
 {
+  "name": "person-predictor-app",
+  "version": "1.0.0",
+  "description": "A web application to predict personality traits and life path based on Vedic numerology",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "numerology",
+    "personality",
+    "prediction",
+    "vedic"
+  ],
+  "author": "Person Predicter",
+  "license": "ISC",
   "dependencies": {
-    "html-pdf-chrome": "^0.8.4",
-    "pdfkit": "^0.17.2",
-    "pdfmake": "^0.2.20",
-    "puppeteer": "^24.33.0"
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "marked": "^4.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
   }
 }
