@@ -817,13 +817,18 @@ function getNumberName(number) {
     return names[number] || '';
 }
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Person Predictor app listening at http://localhost:${PORT}`);
+// Start server if main module (Local Dev)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Person Predictor app listening at http://localhost:${PORT}`);
 
-    // Log server start
-    logInteraction({
-        type: 'server_start',
-        port: PORT
+        // Log server start
+        logInteraction({
+            type: 'server_start',
+            port: PORT
+        });
     });
-});
+}
+
+// Export for Vercel / Serverless
+module.exports = app;
